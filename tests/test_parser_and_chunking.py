@@ -4,13 +4,13 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from book_narrator.elevenlabs_api import (
+from audiobook_creator.elevenlabs_api import (
     build_dialogue_inputs,
     chunk_dialogue_inputs,
     load_voice_map,
     split_text,
 )
-from book_narrator.parser import (
+from audiobook_creator.parser import (
     ChapterParseError,
     characters_in_order,
     parse_chapter,

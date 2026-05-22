@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from book_narrator.parser import parse_chapter_text
-from book_narrator.web.jobs import dialogue_settings_for_profile, estimate_generation_cost
+from audiobook_creator.parser import parse_chapter_text
+from audiobook_creator.web.jobs import dialogue_settings_for_profile, estimate_generation_cost
 
 
 class CostEstimateTests(unittest.TestCase):

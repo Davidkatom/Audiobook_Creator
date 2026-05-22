@@ -11,7 +11,7 @@ import shutil
 import threading
 import uuid
 
-from book_narrator.parser import CHARACTER_LINE_RE
+from audiobook_creator.parser import CHARACTER_LINE_RE
 
 
 DEFAULT_DATA_DIR = Path("web_data")

@@ -1360,7 +1360,7 @@ function clearLocalDraft(bookId, chapterId) {
 }
 
 function localDraftKey(bookId, chapterId) {
-  return `book-narrator:draft:${bookId}:${chapterId}`;
+  return `audiobook-creator:draft:${bookId}:${chapterId}`;
 }
 
 function selectedChapter() {

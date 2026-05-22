@@ -4,13 +4,13 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from book_narrator.web.ai_bridge import (
+from audiobook_creator.web.ai_bridge import (
     apply_agent_payload,
     build_agent_prompt,
     normalize_tagged_script_blocks,
     parse_agent_response,
 )
-from book_narrator.web.store import ProjectStore
+from audiobook_creator.web.store import ProjectStore
 
 
 class AiBridgeTests(unittest.TestCase):

@@ -5,12 +5,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from book_narrator.web.ai_runtime import (
+from audiobook_creator.web.ai_runtime import (
     agent_output_json_schema,
     extract_response_text,
     process_chapter_with_ai,
 )
-from book_narrator.web.store import ProjectStore
+from audiobook_creator.web.store import ProjectStore
 
 
 class AiRuntimeTests(unittest.TestCase):
@@ -55,7 +55,7 @@ class AiRuntimeTests(unittest.TestCase):
                 }
             )
 
-            with patch("book_narrator.web.ai_runtime.run_openai_agent", return_value=response):
+            with patch("audiobook_creator.web.ai_runtime.run_openai_agent", return_value=response):
                 result = process_chapter_with_ai(
                     store,
                     book_id=book["id"],

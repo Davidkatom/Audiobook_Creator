@@ -15,21 +15,21 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-from book_narrator.elevenlabs_api import (
+from audiobook_creator.elevenlabs_api import (
     API_BASE_URL,
     DEFAULT_MAX_CHARS_PER_REQUEST,
     DEFAULT_MODEL_ID,
     ElevenLabsError,
     load_env_file,
 )
-from book_narrator.web.ai_runtime import (
+from audiobook_creator.web.ai_runtime import (
     DEFAULT_OPENAI_MODEL,
     DEFAULT_OPENAI_TIMEOUT_SECONDS,
     AiRuntimeError,
     process_chapter_with_ai,
 )
-from book_narrator.web.jobs import GenerationManager
-from book_narrator.web.store import (
+from audiobook_creator.web.jobs import GenerationManager
+from audiobook_creator.web.store import (
     DEFAULT_DATA_DIR,
     NotFoundError,
     ProjectStore,
@@ -44,7 +44,7 @@ DEFAULT_PORT = 8765
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the Book Narrator local web app.")
+    parser = argparse.ArgumentParser(description="Run the Audiobook Creator local web app.")
     parser.add_argument("--host", default="127.0.0.1", help="Host to bind. Default: 127.0.0.1")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"Port. Default: {DEFAULT_PORT}")
     parser.add_argument(
@@ -59,20 +59,20 @@ def main(argv: list[str] | None = None) -> int:
     jobs = GenerationManager(store, project_root=PROJECT_ROOT)
     handler = make_handler(store, jobs)
     server = ThreadingHTTPServer((args.host, args.port), handler)
-    safe_print(f"Book Narrator web app running at http://{args.host}:{args.port}")
+    safe_print(f"Audiobook Creator web app running at http://{args.host}:{args.port}")
     safe_print(f"Project data: {store.root.resolve()}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        safe_print("\nStopping Book Narrator web app.")
+        safe_print("\nStopping Audiobook Creator web app.")
     finally:
         server.server_close()
     return 0
 
 
 def make_handler(store: ProjectStore, jobs: GenerationManager) -> type[SimpleHTTPRequestHandler]:
-    class BookNarratorHandler(SimpleHTTPRequestHandler):
-        server_version = "BookNarratorWeb/0.1"
+    class AudiobookCreatorHandler(SimpleHTTPRequestHandler):
+        server_version = "AudiobookCreatorWeb/0.1"
 
         def do_GET(self) -> None:
             self.dispatch("GET")
@@ -360,7 +360,7 @@ def make_handler(store: ProjectStore, jobs: GenerationManager) -> type[SimpleHTT
         def log_message(self, format: str, *args: object) -> None:
             safe_print(f"{self.address_string()} - {format % args}")
 
-    return BookNarratorHandler
+    return AudiobookCreatorHandler
 
 
 def load_voice_catalog(*, search: str | None = None, limit: int = 80) -> list[dict[str, Any]]:
@@ -746,13 +746,13 @@ def create_book_export_zip(store: ProjectStore, book_id: str) -> tuple[str, byte
 
 
 def create_projects_backup_zip(store: ProjectStore) -> tuple[str, bytes]:
-    archive_name = f"book-narrator-backup-{safe_archive_name(utc_date_stamp())}.zip"
+    archive_name = f"audiobook-creator-backup-{safe_archive_name(utc_date_stamp())}.zip"
     buffer = io.BytesIO()
     root = store.root.resolve()
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(
             "README.txt",
-            "Book Narrator local project backup.\n"
+            "Audiobook Creator local project backup.\n"
             "This archive contains project JSON and generated audio only. API keys are not included.\n",
         )
         if root.exists():
@@ -765,7 +765,7 @@ def create_projects_backup_zip(store: ProjectStore) -> tuple[str, bytes]:
 
 def build_book_export_readme(book: dict[str, Any]) -> str:
     return (
-        f"Book Narrator export\n"
+        f"Audiobook Creator export\n"
         f"Title: {book.get('title') or 'Untitled Book'}\n"
         f"Chapters: {len(book.get('chapters', []))}\n"
         f"Characters: {len(book.get('characters', []))}\n\n"

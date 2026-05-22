@@ -6,7 +6,7 @@ import os
 import threading
 import time
 
-from book_narrator.elevenlabs_api import (
+from audiobook_creator.elevenlabs_api import (
     DEFAULT_MAX_CHARS_PER_REQUEST,
     DEFAULT_MODEL_ID,
     DEFAULT_OUTPUT_FORMAT,
@@ -15,8 +15,8 @@ from book_narrator.elevenlabs_api import (
     chunk_dialogue_inputs,
     load_env_file,
 )
-from book_narrator.parser import ChapterParseError, characters_in_order, parse_chapter_text
-from book_narrator.web.store import ProjectStore, find_chapter, new_id, utc_now
+from audiobook_creator.parser import ChapterParseError, characters_in_order, parse_chapter_text
+from audiobook_creator.web.store import ProjectStore, find_chapter, new_id, utc_now
 
 
 MODEL_PRICING_USD_PER_1000 = {

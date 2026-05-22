@@ -4,7 +4,7 @@ from typing import Any
 import json
 import re
 
-from book_narrator.web.store import ProjectStore
+from audiobook_creator.web.store import ProjectStore
 
 
 SPEAKER_TAG_RE = re.compile(r"^\[(?P<speaker>[^\]\r\n]+)\]\s*(?P<text>.*)$")

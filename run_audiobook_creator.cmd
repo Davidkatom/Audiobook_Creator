@@ -10,8 +10,8 @@ if not exist ".venv\Scripts\python.exe" (
   exit /b 1
 )
 
-".venv\Scripts\python.exe" -m book_narrator.web --port 8765
+".venv\Scripts\python.exe" -m audiobook_creator.web --port 8765
 
 echo.
-echo Book Narrator server stopped.
+echo Audiobook Creator server stopped.
 pause

@@ -7,13 +7,13 @@ import os
 import urllib.error
 import urllib.request
 
-from book_narrator.elevenlabs_api import load_env_file
-from book_narrator.web.ai_bridge import (
+from audiobook_creator.elevenlabs_api import load_env_file
+from audiobook_creator.web.ai_bridge import (
     apply_agent_payload,
     build_agent_prompt,
     parse_agent_response,
 )
-from book_narrator.web.store import ProjectStore, find_chapter
+from audiobook_creator.web.store import ProjectStore, find_chapter
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -62,7 +62,7 @@ def run_openai_agent(prompt: str) -> str:
             {
                 "role": "developer",
                 "content": (
-                    "You are the Book Narrator cast-packaging agent. "
+                    "You are the Audiobook Creator cast-packaging agent. "
                     "Return only the structured JSON object requested by the user."
                 ),
             },

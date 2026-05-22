@@ -1,4 +1,4 @@
-# Book Narrator
+# Audiobook Creator
 
 Create a narrated audio file from a chapter text file where each line starts with a character tag:
 
@@ -55,13 +55,13 @@ The app sends character/text pairs to ElevenLabs Text to Dialogue and writes the
 Run the local web app:
 
 ```powershell
-python -m book_narrator.web
+python -m audiobook_creator.web
 ```
 
 On Windows, you can also double-click:
 
 ```text
-run_book_narrator.cmd
+run_audiobook_creator.cmd
 ```
 
 Then open:
@@ -83,19 +83,19 @@ The built-in AI flow can process raw chapter text into speaker-tagged TTS text a
 List the characters found in a chapter:
 
 ```powershell
-python -m book_narrator characters sample_chapter.txt
+python -m audiobook_creator characters sample_chapter.txt
 ```
 
 Validate the chapter and show the planned ElevenLabs requests without generating audio:
 
 ```powershell
-python -m book_narrator narrate sample_chapter.txt --dry-run
+python -m audiobook_creator narrate sample_chapter.txt --dry-run
 ```
 
 Generate audio:
 
 ```powershell
-python -m book_narrator narrate sample_chapter.txt --output output\chapter.mp3
+python -m audiobook_creator narrate sample_chapter.txt --output output\chapter.mp3
 ```
 
 If the output file already exists, add `--overwrite`.

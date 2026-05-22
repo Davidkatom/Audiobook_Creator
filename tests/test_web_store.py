@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from book_narrator.web.store import ProjectStore
+from audiobook_creator.web.store import ProjectStore
 
 
 class ProjectStoreTests(unittest.TestCase):

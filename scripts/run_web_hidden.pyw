@@ -17,7 +17,7 @@ sys.stdout = log_file
 sys.stderr = log_file
 
 try:
-    from book_narrator.web.server import main
+    from audiobook_creator.web.server import main
 
     raise SystemExit(main())
 except BaseException:

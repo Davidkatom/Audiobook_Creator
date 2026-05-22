@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="book-narrator",
+        prog="audiobook-creator",
         description="Narrate a character-tagged book chapter with ElevenLabs voices.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
