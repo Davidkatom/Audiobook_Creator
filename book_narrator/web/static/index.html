@@ -1,0 +1,330 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Narrator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=20260522-text-language">
+  </head>
+  <body data-view="projects">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="material-symbols-outlined brand-icon" aria-hidden="true">menu_book</span>
+          <h1>Book Narrator</h1>
+        </div>
+
+        <nav class="top-nav" aria-label="Main">
+          <button id="navProjectsButton" type="button" class="nav-link active">Projects</button>
+          <button id="navStudioButton" type="button" class="nav-link">Studio</button>
+        </nav>
+
+        <div class="studio-mode-toggle" aria-label="Studio workflow mode">
+          <button type="button" class="mode-pill active" data-mode-target="input">1. Input</button>
+          <button type="button" class="mode-pill" data-mode-target="review">2. Review</button>
+        </div>
+
+        <div class="top-actions">
+          <div class="sync-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">cloud_done</span>
+            <span id="statusText">Ready</span>
+          </div>
+          <div class="validation-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">info</span>
+            <span id="checkWorkflowStatus">Not checked</span>
+            <span id="castWorkflowStatus">No speakers</span>
+          </div>
+          <button id="refreshBooksButton" type="button" class="icon-button" title="Refresh books" aria-label="Refresh books">
+            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+          </button>
+          <button id="settingsButton" type="button" class="icon-button" title="Settings" aria-label="Settings">
+            <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section id="projectsView" class="app-view dashboard-view active" aria-label="Project dashboard">
+          <section class="dashboard-main">
+            <header class="view-heading">
+              <h2>Project Dashboard</h2>
+              <p>Monitor and manage your active audiobook narrations.</p>
+            </header>
+
+            <div class="dashboard-grid">
+              <section class="projects-column">
+                <h3 class="section-title">
+                  <span class="material-symbols-outlined" aria-hidden="true">collections_bookmark</span>
+                  Your Projects
+                </h3>
+                <div id="booksList" class="project-grid"></div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section id="studioView" class="app-view studio-view mode-input" aria-label="Studio editor">
+          <aside class="studio-rail">
+            <div class="rail-project">
+              <div class="project-cover small-cover">
+                <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
+              </div>
+              <div>
+                <div id="currentBookTitle" class="project-title">Open a project</div>
+                <div id="currentBookMeta" class="project-meta">Production</div>
+              </div>
+            </div>
+            <button id="newChapterButton" type="button" class="primary add-chapter-button">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              Add Chapter
+            </button>
+            <div class="book-toolbar">
+              <button id="renameBookButton" type="button">Rename</button>
+              <button id="deleteBookButton" type="button" class="danger">Delete</button>
+              <button id="exportBookButton" type="button" class="book-export-button">
+                <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                Export Book ZIP
+              </button>
+            </div>
+            <nav id="chaptersList" class="chapter-list" aria-label="Chapters"></nav>
+          </aside>
+
+          <section class="editor-pane">
+            <div class="input-intro">
+              <h2>Import Text Content</h2>
+              <p>Paste your unformatted chapter text below. The AI will detect characters, dialogue, and narrative beats.</p>
+            </div>
+
+            <div class="review-toolbar">
+              <div class="review-title-group">
+                <input id="chapterTitleInput" type="text" placeholder="Chapter title" spellcheck="true">
+                <span class="ready-badge">
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                  <span id="activeChapterLabel">Studio Editor</span>
+                </span>
+              </div>
+              <div class="editor-actions">
+                <span id="dirtyBadge" class="badge">Saved</span>
+                <button id="saveChapterButton" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">save</span>
+                  Save Draft
+                </button>
+                <button id="deleteChapterButton" type="button" class="danger">
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            <div class="editor-stage">
+              <div class="editor-wrap">
+                <div id="lineNumbers" class="line-numbers">1</div>
+                <textarea id="chapterEditor" spellcheck="true" placeholder="Once upon a time in the quiet town of..."></textarea>
+              </div>
+            </div>
+
+            <div class="chapter-actions">
+              <span class="auto-note">
+                <span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+                <span id="aiStatusText">Auto-tagging will be applied</span>
+              </span>
+              <div class="action-group">
+                <button id="aiProcessButton" type="button" class="primary input-only">
+                  <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
+                  Process Text
+                </button>
+                <button id="studioReviewButton" type="button" class="dark-action input-only">
+                  <span class="material-symbols-outlined" aria-hidden="true">rate_review</span>
+                  Review Text
+                </button>
+                <button id="studioInputButton" type="button" class="review-only">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  Back to Input
+                </button>
+                <button id="analyzeButton" type="button" class="dark-action review-only">
+                  <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
+                  Validate Text
+                </button>
+                <button id="generateButton" type="button" class="primary review-only">
+                  <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+                  Generate Audio
+                </button>
+              </div>
+            </div>
+
+            <div class="editor-meta">
+              <span id="editorStats">0 lines, 0 characters</span>
+              <span id="detectedCharacters">No speakers</span>
+            </div>
+
+            <div class="analysis-bar">
+              <div id="analysisOutput" class="analysis-output">No analysis yet.</div>
+              <div id="jobOutput" class="job-output"></div>
+            </div>
+          </section>
+
+          <aside class="right-pane studio-inspector">
+            <section class="tool-panel casting-panel">
+              <div class="panel-header">
+                <h2>Casting</h2>
+                <button id="addCharacterButton" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+                  Add
+                </button>
+              </div>
+              <div id="charactersList" class="character-list"></div>
+              <button id="exportVoicesButton" type="button" class="full-width">Export Voices JSON</button>
+            </section>
+
+            <section class="tool-panel voice-panel">
+              <div class="panel-header">
+                <h2>Voice Library</h2>
+              </div>
+              <div class="voice-controls">
+                <label>
+                  Character
+                  <select id="voiceCharacterSelect"></select>
+                </label>
+                <label>
+                  Source
+                  <select id="voiceSourceSelect">
+                    <option value="library">Public English Library</option>
+                    <option value="v2">My Voices V2</option>
+                  </select>
+                </label>
+                <div class="search-row">
+                  <input id="voiceSearchInput" type="search" placeholder="Search voices">
+                  <button id="voiceSearchButton" type="button">
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    Search
+                  </button>
+                </div>
+              </div>
+              <div id="voiceCatalogInfo" class="catalog-info"></div>
+              <div class="voice-page-controls">
+                <button id="voicePrevButton" type="button">Previous</button>
+                <button id="voiceNextButton" type="button">Next</button>
+              </div>
+              <div id="voiceResults" class="voice-results"></div>
+            </section>
+
+            <section class="tool-panel audio-panel">
+              <div class="panel-header">
+                <h2>Generations</h2>
+              </div>
+              <div id="audioHistory" class="audio-history"></div>
+            </section>
+          </aside>
+        </section>
+
+        <section id="settingsView" class="app-view settings-view" aria-label="Settings">
+          <section class="settings-main">
+            <header class="view-heading">
+              <h2>Settings</h2>
+              <p>Configure the API keys and model settings used by AI processing and audio generation.</p>
+            </header>
+
+            <form id="settingsForm" class="settings-card">
+              <section class="settings-section">
+                <h3>
+                  <span class="material-symbols-outlined" aria-hidden="true">key</span>
+                  API Keys
+                </h3>
+                <label>
+                  ElevenLabs API Key
+                  <input id="elevenlabsApiKeyInput" type="password" autocomplete="off" placeholder="Paste a new ElevenLabs API key">
+                  <small id="elevenlabsKeyStatus">Not checked</small>
+                </label>
+                <button id="testElevenLabsButton" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">network_check</span>
+                  Test ElevenLabs
+                </button>
+                <label>
+                  OpenAI API Key
+                  <input id="openaiApiKeyInput" type="password" autocomplete="off" placeholder="Paste a new OpenAI API key">
+                  <small id="openaiKeyStatus">Not checked</small>
+                </label>
+                <button id="testOpenAiButton" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">network_check</span>
+                  Test OpenAI
+                </button>
+              </section>
+
+              <section class="settings-section">
+                <h3>
+                  <span class="material-symbols-outlined" aria-hidden="true">memory</span>
+                  OpenAI Agent
+                </h3>
+                <label>
+                  Model
+                  <input id="openaiModelInput" type="text" placeholder="gpt-5.5">
+                </label>
+                <label>
+                  Reasoning Effort
+                  <select id="openaiReasoningInput">
+                    <option value="">Default</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="xhigh">Xhigh</option>
+                  </select>
+                </label>
+                <label>
+                  Timeout Seconds
+                  <input id="openaiTimeoutInput" type="number" min="30" step="30" placeholder="900">
+                </label>
+              </section>
+
+              <section class="settings-section">
+                <h3>
+                  <span class="material-symbols-outlined" aria-hidden="true">archive</span>
+                  Export & Backup
+                </h3>
+                <div class="settings-info">
+                  <span>Project data folder</span>
+                  <code id="projectDataPath">Loading...</code>
+                </div>
+                <div class="settings-button-row">
+                  <button id="backupProjectsButton" type="button">
+                    <span class="material-symbols-outlined" aria-hidden="true">backup</span>
+                    Backup All Projects
+                  </button>
+                </div>
+              </section>
+
+              <div class="settings-actions">
+                <p id="settingsStatus">Keys are stored locally in the project .env file.</p>
+                <button id="saveSettingsButton" type="submit" class="primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">save</span>
+                  Save Settings
+                </button>
+              </div>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="generationModal" class="modal-backdrop" hidden>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="generationModalTitle">
+        <h2 id="generationModalTitle">Generate Audio</h2>
+        <p class="modal-lede">Review the cost and chapter details before starting. Regenerating will charge again.</p>
+        <dl id="generationSummary" class="generation-summary"></dl>
+        <div id="generationWarnings" class="modal-warnings"></div>
+        <div class="modal-actions">
+          <button id="cancelGenerationButton" type="button">Cancel</button>
+          <button id="confirmGenerationButton" type="button" class="primary">
+            <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+            Generate Audio
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js?v=20260522-text-language-2"></script>
+  </body>
+</html>

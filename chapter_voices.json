@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Narrator",
+    "voice name": "George - Warm, Captivating Storyteller",
+    "id": "JBFqnCBsd6RMkjVDRZzb"
+  },
+  {
+    "name": "Tristan Abrascal",
+    "voice name": "Will - Relaxed Optimist",
+    "id": "bIHbv24MWmeRgasZH58o"
+  },
+  {
+    "name": "Abuela",
+    "voice name": "Lily - Velvety Actress",
+    "id": "pFZP5JQG7iQjIQuC4Bku"
+  },
+  {
+    "name": "Fortuna",
+    "voice name": "Laura - Enthusiast, Quirky Attitude",
+    "id": "FGY2WhTYpPnrIDTdsKH5"
+  },
+  {
+    "name": "Maryam",
+    "voice name": "Bella - Professional, Bright, Warm",
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+  },
+  {
+    "name": "Tredegar",
+    "voice name": "Roger - Laid-Back, Casual, Resonant",
+    "id": "CwhRBWXzGAHq8TQ4Fs17"
+  },
+  {
+    "name": "Song",
+    "voice name": "Alice - Clear, Engaging Educator",
+    "id": "Xb7hH8MSUJpSbSDYk0k2"
+  },
+  {
+    "name": "Vasanti Kolanu",
+    "voice name": "Sarah - Mature, Reassuring, Confident",
+    "id": "EXAVITQu4vr4xnSDxMaL"
+  },
+  {
+    "name": "Cozme Aflor",
+    "voice name": "Adam - Dominant, Firm",
+    "id": "pNInz6obpgDQGcFmaJgB"
+  },
+  {
+    "name": "Lord Lorent",
+    "voice name": "Marcus - authoritative and deep",
+    "id": "9FU4l7JpTtyAWCwRwLe8"
+  },
+  {
+    "name": "Professor Ceret",
+    "voice name": "Daniel - Steady Broadcaster",
+    "id": "onwK4e9ZLuTAKqWW03F9"
+  },
+  {
+    "name": "Pietro Ragon",
+    "voice name": "Chris - Charming, Down-to-Earth",
+    "id": "iP95p4xoKVk53GoZ742B"
+  },
+  {
+    "name": "Yong",
+    "voice name": "River - Relaxed, Neutral, Informative",
+    "id": "SAz9YHcvj6GT2YYXdXww"
+  },
+  {
+    "name": "Remund Cerdan",
+    "voice name": "Eric - Smooth, Trustworthy",
+    "id": "cjVigY5qzO86Huf0OWal"
+  },
+  {
+    "name": "Angharad",
+    "voice name": "Matilda - Sharp, Intelligent Noblewoman",
+    "id": "custom-angharad"
+  },
+  {
+    "name": "Lord Menander Drakos",
+    "voice name": "Antoni - Cultured Elder Noble",
+    "id": "custom-menander"
+  }
+]

@@ -1,0 +1,3 @@
+# Runtime dependencies: none.
+# This project uses Python's standard library to call the ElevenLabs REST API.
+
