@@ -27,40 +27,6 @@ Project data stays on your machine under `web_data/`. API keys are stored in `.e
 
 ## Install
 
-Clone the repository:
-
-```powershell
-git clone https://github.com/Davidkatom/Audiobook_Creator.git
-cd Audiobook_Creator
-```
-
-Create and activate a Python environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Install requirements:
-
-```powershell
-pip install -r requirements.txt
-```
-
-Create your local environment file:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Edit `.env` and add your API keys:
-
-```text
-ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
-OPENAI_API_KEY=your_openai_api_key_here
-OPENAI_MODEL=gpt-5.5
-```
-
 ## Run
 
 Start the web app:
