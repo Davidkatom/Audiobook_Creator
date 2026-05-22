@@ -177,3 +177,5 @@ Run the test suite:
 ```powershell
 python -m unittest discover -v
 ```
+## Disclaimer
+All code is AI-generated
